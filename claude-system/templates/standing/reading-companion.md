@@ -1,4 +1,4 @@
-# Standing orders: `reading-desk`
+# Standing orders: `reading-companion`
 
 <!--
 Template. Lives at ~/Projects/.claude/standing/<name>.md. A standing session is long-lived and

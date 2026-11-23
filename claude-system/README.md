@@ -33,7 +33,7 @@ delegation ladder, the data tiers, the file queue, the close-out order, and what
 do without asking me. Several of the rules are there because something went wrong first.
 
 Most of the typing isn't mine. Claude wrote most of the scripts and much of the documentation
-with me (190 of the root repo's 200 commits list it as co-author). Some of the design started
+with me (about 95% of the root repo's commits list it as co-author). Some of the design started
 as a Claude proposal too, and I turned parts of those down. A proposal becomes a rule when I
 say yes to it.
 
