@@ -15,7 +15,8 @@ here are generalized. Nothing below comes from a private project's content.
 - [Layers: orchestrator, adjacent sessions, subagents](#layers)
 - [The delegation ladder](#the-delegation-ladder)
 - [The command center and its file queue](#the-command-center-and-its-file-queue)
-- [Three surfaces: pulses, tickets, handoffs](#three-surfaces-pulses-tickets-handoffs)
+- [Two surfaces: pulses and tickets](#two-surfaces-pulses-and-tickets)
+- [Lab work](#lab-work)
 - [Data tiers and checkpoints](#data-tiers-and-checkpoints)
 - [The close-out order](#the-close-out-order)
 - [Templates](#templates)
@@ -55,10 +56,10 @@ flowchart TB
             SD["open-items desk<br/>(tickets)"]
         end
 
-        VAULT[("Synced notes vault<br/>pulses, ticket board,<br/>handoffs, wiki")]
+        VAULT[("Synced notes vault<br/>pulses, ticket board,<br/>wiki")]
     end
 
-    LAB["Lab node<br/>Windows, executes lab<br/>scripts only"]
+    LAB["Lab node<br/>Windows"]
 
     ROSS <-->|"Remote Control"| CC
     ROSS <-->|"pinned"| STAND
@@ -76,7 +77,8 @@ flowchart TB
     WK --> REPOS
     REPOS -->|"close-out: pulse,<br/>ticket board"| VAULT
     VAULT -->|"E2E sync"| ROSS
-    VAULT -->|"handoff work orders"| LAB
+    ROSS -->|"RDP, types the<br/>commands himself"| LAB
+    S3 -.->|"coaches"| ROSS
 ```
 
 ## Layers
@@ -182,7 +184,7 @@ can make, or an alert an automation defines. Never on start, on finish, or for s
 live Remote Control session can reach the phone, so pure background jobs hand their pushes to
 a one-shot courier session that sends them and exits.
 
-## Three surfaces: pulses, tickets, handoffs
+## Two surfaces: pulses and tickets
 
 **Git is the record of what happened.** Commit messages say what changed and why, and a
 `/changes` command reads them across every repo. Everything else answers a different
@@ -192,7 +194,6 @@ question:
 |---|---|---|
 | **Pulse** (one note per project, in the synced vault) | Where does this project stand now? | present, pruned to about 30 lines |
 | **Ticket** (`SD-####`, local repo) | What is still open: waiting on Ross, blocked, in flight? | present; closed tickets move to `archive/` |
-| **Handoff** (`HO-####`, synced) | What is waiting on the other machine? | imperative; closed by the lab node |
 
 - **Pulses** let projects see each other. Each project edits only its own note. Sessions start
   with a one-line-per-project sweep and read a full pulse only when reaching into that
@@ -201,11 +202,22 @@ question:
   only Ross can take goes under `## Waiting on Ross` with status `blocked`. A deterministic
   script regenerates a synced board from the ticket folder; ticket titles ride that sync, so
   they must be as clean as anything synced.
-- **Handoffs** are for the closed list of tasks that need the Windows lab node (hypervisor and
-  firewall administration, directory and PKI work, commands that change live lab state,
-  Windows builds). The routing test: *does this require Windows or the live lab itself?* If
-  not, it runs on the workstation. The lab node holds one repo as an execution copy and never
-  authors docs, tickets or pulses.
+
+## Lab work
+
+A short, closed list of tasks needs the Windows lab node: hypervisor and firewall
+administration, directory and PKI work, Windows builds, and any command that changes the live
+lab. The test is one question: *does this require Windows or the live lab itself?* If not, it
+runs on the Mac.
+
+Anything that changes the lab, I type myself. I RDP into the lab node, and the lab coach (a
+standing session on the Mac that works in the lab's repo) walks me through it from a written
+exercise or a lab ticket. Every command line it gives me has a comment saying what it does. I
+paste the output or a screenshot back so it can check my work. The coach never runs anything
+against the lab.
+
+The lab node holds one repo, as an execution copy. Docs, tickets and pulses are all written on
+the Mac.
 
 ## Data tiers and checkpoints
 
@@ -246,7 +258,7 @@ Every substantive session, in any project, ends the same way:
 1. **Pulse**: refresh the project's note.
 2. **Open items**: open or update a ticket only for what is still open; delete a waiting line
    the session settled; close finished tickets; regenerate the board.
-3. **Handoff**: if part of the work needs the lab node, offer to write the work order.
+3. **Lab work**: if part of it needs the lab node, send it to the lab coach.
 4. **Commit**: one project per commit, named paths only, a message that says what and why.
 5. **Tell Ross**: if a step is left that only he can take, say so plainly.
 
