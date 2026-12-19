@@ -1,6 +1,6 @@
 # Lab status
 
-Last updated: 2026-11-18
+Last updated: 2026-12-19
 
 The lab was fully built by mid-2026, then sat powered off for several months. It is coming back
 one server at a time, in dependency order (firewall, domain controller, CAs, file server, sync
@@ -20,8 +20,9 @@ table, **Planned** means built before the outage with its restart queued, or new
 | FW1 (pfSense) | Running | 2026-11-18 | Ruleset verified against the design; web-admin certificate reissued from the issuing CA |
 | Remote access (mesh VPN) | Running | 2026-10-22 | Tag-based access policy written down; full remote-path check queued |
 | SSH certificate authority | In progress | 2026-11-07 | CA key and user certificate verified; server-side checks wait on DOCKER1 |
-| DOCKER1 (Ubuntu, Docker) | Planned | — | Restart queued after its storage is reattached; brings back the SSSD domain join |
-| Traefik | Planned | — | Returns with DOCKER1 |
+| DOCKER1 (Ubuntu, Docker) | Running | 2026-12-19 | Back with its containers; root volume extended online to the full virtual disk |
+| Traefik | Running | 2026-12-19 | Routes the media services over HTTPS with the lab CA's certificate |
+| Media (Jellyfin, Immich) | Running | 2026-12-19 | Immich upgraded v2 → v4; library on the host's USB drive over SMB, database on local disk |
 | Prometheus, Grafana, Uptime Kuma | Planned | — | Return with DOCKER1; a sweep of all 12 monitors follows |
 | Loki + Promtail | Planned | — | Return with DOCKER1 |
 | Windows Event Forwarding | In progress | 2026-11-02 | Collector on DC1 starts automatically again; end-to-end check waits on the source servers |
@@ -41,6 +42,12 @@ table, **Planned** means built before the outage with its restart queued, or new
 
 ## Recent changes
 
+- **2026-12-19** Linux host's root volume was 98% full: the installer had sized it to half the
+  virtual disk, so it was extended online, which also brought back a media server that refuses to
+  start under 2 GiB free. Immich then upgraded two major versions (v2 to v4) after a verified
+  database dump: 49 schema migrations, healthy in under a minute, the database engine upgrade
+  left as its own change. A machine-learning worker hung since a reboot (deadlocked at startup,
+  no error logged) was found from its process state and cleared.
 - **2026-11-18** FS1 back after the outage: expired evaluation license extended, shares and DFS
   paths verified from a client. A DFS health check that reported failure turned out to be the
   check itself (its tools aren't installed where it runs), confirmed by testing the service directly.
@@ -63,10 +70,6 @@ table, **Planned** means built before the outage with its restart queued, or new
 - **2026-11-01** FW1 verified after the outage: interfaces and ruleset checked against the design.
 - **2026-10-30** Recovery resumed: host pre-flight finished (script execution policy, automatic
   checkpoints confirmed off on all seven VMs).
-- **2026-10-29** Benched a used firewall appliance on pfSense CE against a pass/fail bar set in
-  advance: full line rate at about 30% CPU. Two-router design chosen: the new edge does the house
-  NAT, and FW1 stays the lab router behind it with static routes, so a lab outage never takes the
-  house down.
 
 ## Next up
 
