@@ -1,6 +1,6 @@
 # Lab status
 
-Last updated: 2026-12-19
+Last updated: 2026-12-22
 
 The lab was fully built by mid-2026, then sat powered off for several months. It is coming back
 one server at a time, in dependency order (firewall, domain controller, CAs, file server, sync
@@ -23,8 +23,8 @@ table, **Planned** means built before the outage with its restart queued, or new
 | DOCKER1 (Ubuntu, Docker) | Running | 2026-12-19 | Back with its containers; root volume extended online to the full virtual disk |
 | Traefik | Running | 2026-12-19 | Routes the media services over HTTPS with the lab CA's certificate |
 | Media (Jellyfin, Immich) | Running | 2026-12-19 | Immich upgraded v2 → v4; library on the host's USB drive over SMB, database on local disk |
-| Prometheus, Grafana, Uptime Kuma | Planned | — | Return with DOCKER1; a sweep of all 12 monitors follows |
-| Loki + Promtail | Planned | — | Return with DOCKER1 |
+| Prometheus, Grafana, Uptime Kuma | Planned | — | Next on the Linux host; a sweep of all 12 monitors follows |
+| Loki + Promtail | Planned | — | Return with the monitoring stack |
 | Windows Event Forwarding | In progress | 2026-11-02 | Collector on DC1 starts automatically again; end-to-end check waits on the source servers |
 | `Lab/` rebuild system | Running | 2026-11-07 | Code, not a VM; drift between its config and the live CA names was found and noted for the next full rebuild |
 | Edge firewall (pfSense CE on a used appliance) | In progress | 2026-10-29 | Bench test passed; cutover is a separate planned change |
@@ -35,9 +35,9 @@ table, **Planned** means built before the outage with its restart queued, or new
 
 ## Current focus
 
-- **Finishing the restart sequence:** the sync server next, then the event-forwarding
-  check, the Linux host and its containers, then a full service sweep and fresh encrypted backups.
-- **Linux administration on the Linux host** once it is back: services, storage, patching,
+- **Finishing the restart sequence:** the sync server is next, then the event-forwarding check,
+  the monitoring stack, a full service sweep and fresh encrypted backups.
+- **Linux administration on the Linux host**, now that it is back: services, storage, patching,
   containers, single sign-on with MFA in front of the existing apps, and tested backups.
 
 ## Recent changes
